@@ -1,0 +1,19 @@
+# Rust
+target/
+**/target/
+
+# Solana / Anchor
+test-ledger/
+.Anchor.toml
+
+# Env
+.env
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+
+**/id.json
+**/*solana*id*.json
