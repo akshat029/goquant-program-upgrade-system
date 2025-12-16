@@ -28,17 +28,41 @@ Backend API
 ✔ Solana RPC abstraction (no RPC calls in skeleton)
 
 🧩 Project Structure
-backend/
- ├── src/
- │    ├── api.rs           → All REST endpoints
- │    ├── service.rs       → Business logic for upgrades & migration
- │    ├── models.rs        → Request / response / DB models
- │    ├── solana_client.rs → Thin Solana RPC wrapper (stub)
- │    ├── db.rs            → Optional PostgreSQL pool
- │    ├── main.rs          → App bootstrap + Axum server
- │
- ├── Cargo.toml
- └── README.md
+.
+├── backend/
+│   ├── src/
+│   │   ├── api.rs           → REST API endpoints
+│   │   ├── service.rs       → Upgrade, multisig, timelock & migration logic
+│   │   ├── models.rs        → Request / response & state models
+│   │   ├── solana_client.rs → Solana RPC abstraction (stubbed)
+│   │   ├── db.rs            → Optional database integration
+│   │   └── main.rs          → Axum server bootstrap
+│   │
+│   ├── Cargo.toml
+│   ├── Cargo.lock
+│   └── schema.sql
+│
+├── upgrade-manager/
+│   ├── programs/
+│   │   └── upgrade-manager/
+│   │       ├── src/
+│   │       │   ├── lib.rs        → Anchor program entrypoint
+│   │       │   ├── instructions/→ Upgrade & migration instructions
+│   │       │   ├── state.rs      → On-chain accounts
+│   │       │   ├── error.rs      → Program errors
+│   │       │   └── constants.rs  → Program constants
+│   │       │
+│   │       └── Cargo.toml
+│   │
+│   ├── Anchor.toml
+│   ├── Cargo.toml
+│   ├── Cargo.lock
+│   └── rust-toolchain.toml
+│
+├── README.md
+└── Architecture.pdf
+
+
 
 ⚙️ Technologies
 

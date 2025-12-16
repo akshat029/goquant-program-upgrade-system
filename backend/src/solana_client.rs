@@ -50,7 +50,7 @@ impl SolanaClient {
     }
 
     /// Simulate program upgrade execution
-    ///
+
     /// Real BPF upgrade CPI intentionally omitted
     pub fn simulate_program_upgrade(
         &self,

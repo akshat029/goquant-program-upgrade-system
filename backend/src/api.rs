@@ -14,9 +14,7 @@ pub struct AppState {
     pub service: Arc<ProgramUpgradeService>,
 }
 
-// --------------------------------------------------
 // POST /upgrade/propose
-// --------------------------------------------------
 pub async fn propose_upgrade(
     State(state): State<AppState>,
     Json(req): Json<ProposeUpgradeRequest>,
@@ -31,9 +29,7 @@ pub async fn propose_upgrade(
     Ok(Json(proposal))
 }
 
-// --------------------------------------------------
 // POST /upgrade/:id/approve
-// --------------------------------------------------
 pub async fn approve_upgrade(
     State(state): State<AppState>,
     Path(proposal_id): Path<String>,
@@ -48,9 +44,7 @@ pub async fn approve_upgrade(
     }
 }
 
-// --------------------------------------------------
 // POST /upgrade/:id/execute
-// --------------------------------------------------
 pub async fn execute_upgrade(
     State(state): State<AppState>,
     Path(proposal_id): Path<String>,
@@ -61,9 +55,7 @@ pub async fn execute_upgrade(
     }
 }
 
-// --------------------------------------------------
 // POST /upgrade/:id/cancel
-// --------------------------------------------------
 pub async fn cancel_upgrade(
     State(state): State<AppState>,
     Path(proposal_id): Path<String>,
@@ -74,9 +66,8 @@ pub async fn cancel_upgrade(
     }
 }
 
-// --------------------------------------------------
 // GET /upgrade/proposals
-// --------------------------------------------------
+
 pub async fn list_proposals(
     State(state): State<AppState>,
 ) -> Json<Vec<UpgradeProposal>> {
@@ -84,9 +75,8 @@ pub async fn list_proposals(
     Json(proposals)
 }
 
-// --------------------------------------------------
 // GET /upgrade/:id/status
-// --------------------------------------------------
+
 pub async fn get_proposal_status(
     State(state): State<AppState>,
     Path(proposal_id): Path<String>,
@@ -97,9 +87,8 @@ pub async fn get_proposal_status(
     }
 }
 
-// --------------------------------------------------
 // POST /migration/start
-// --------------------------------------------------
+
 pub async fn start_migration(
     State(state): State<AppState>,
     Json(req): Json<StartMigrationRequest>,
@@ -113,9 +102,8 @@ pub async fn start_migration(
     }
 }
 
-// --------------------------------------------------
 // GET /migration/:id/progress
-// --------------------------------------------------
+
 pub async fn get_migration_progress(
     State(state): State<AppState>,
     Path(proposal_id): Path<String>,
@@ -126,9 +114,8 @@ pub async fn get_migration_progress(
     }
 }
 
-// --------------------------------------------------
 // Error Mapping Helper
-// --------------------------------------------------
+
 fn map_error(err: ServiceError) -> (StatusCode, String) {
     match err {
         ServiceError::ProposalNotFound => {

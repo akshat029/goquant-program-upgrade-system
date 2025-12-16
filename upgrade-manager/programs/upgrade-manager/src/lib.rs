@@ -6,9 +6,8 @@ declare_id!("8NEurLEePAmBWqcTdurMGTNNZ2peZGBvfkmzAeLH6b11");
 pub mod upgrade_manager {
     use super::*;
 
-    // --------------------------------------------------
     // 1. Propose Upgrade
-    // --------------------------------------------------
+
     pub fn propose_upgrade(
         ctx: Context<ProposeUpgrade>,
         new_program_buffer: Pubkey,
@@ -26,7 +25,7 @@ pub mod upgrade_manager {
         proposal.description = description;
         proposal.proposed_at = clock.unix_timestamp;
 
-        // ❗ Timelock starts only AFTER approvals
+        //  Timelock starts only AFTER approvals ------!!
         proposal.timelock_until = 0;
 
         proposal.approvals = vec![];
@@ -44,9 +43,8 @@ pub mod upgrade_manager {
         Ok(())
     }
 
-    // --------------------------------------------------
     // 2. Approve Upgrade
-    // --------------------------------------------------
+
     pub fn approve_upgrade(ctx: Context<ApproveUpgrade>) -> Result<()> {
         let proposal = &mut ctx.accounts.proposal;
         let multisig = &ctx.accounts.multisig;
@@ -87,9 +85,8 @@ pub mod upgrade_manager {
         Ok(())
     }
 
-    // --------------------------------------------------
     // 3. Execute Upgrade
-    // --------------------------------------------------
+
     pub fn execute_upgrade(ctx: Context<ExecuteUpgrade>) -> Result<()> {
         let proposal = &mut ctx.accounts.proposal;
         let program_state = &mut ctx.accounts.program_state;
@@ -133,9 +130,8 @@ pub mod upgrade_manager {
         Ok(())
     }
 
-    // --------------------------------------------------
     // 4. Cancel Upgrade
-    // --------------------------------------------------
+
     pub fn cancel_upgrade(ctx: Context<CancelUpgrade>) -> Result<()> {
         let proposal = &mut ctx.accounts.proposal;
         let multisig = &ctx.accounts.multisig;
@@ -161,9 +157,8 @@ pub mod upgrade_manager {
         Ok(())
     }
 
-    // --------------------------------------------------
     // 5. Migrate Account State
-    // --------------------------------------------------
+
     pub fn migrate_account(ctx: Context<MigrateAccount>) -> Result<()> {
         let version = &mut ctx.accounts.version;
 
@@ -178,9 +173,8 @@ pub mod upgrade_manager {
     }
 }
 
-/////////////////////////////////////////////////
+///////////////////
 // Accounts
-/////////////////////////////////////////////////
 
 #[account]
 pub struct UpgradeProposal {
@@ -235,9 +229,9 @@ pub struct AccountVersion {
     pub migrated_at: Option<i64>,
 }
 
-/////////////////////////////////////////////////
+
 // Contexts
-/////////////////////////////////////////////////
+/////////////////////////
 
 #[derive(Accounts)]
 pub struct ProposeUpgrade<'info> {
@@ -307,9 +301,9 @@ pub struct MigrateAccount<'info> {
     pub authority: Signer<'info>,
 }
 
-/////////////////////////////////////////////////
+
 // Events
-/////////////////////////////////////////////////
+///////////////
 
 #[event]
 pub struct UpgradeProposed {
@@ -339,9 +333,8 @@ pub struct UpgradeCancelled {
     pub cancelled_by: Pubkey,
 }
 
-/////////////////////////////////////////////////
 // Errors
-/////////////////////////////////////////////////
+//////////////////////
 
 #[error_code]
 pub enum UpgradeError {

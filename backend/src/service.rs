@@ -33,9 +33,8 @@ impl ProgramUpgradeService {
         }
     }
 
-    // --------------------------------------------------
     // PROPOSE UPGRADE
-    // --------------------------------------------------
+
     pub fn propose_upgrade(
         &self,
         proposer: String,
@@ -65,9 +64,8 @@ impl ProgramUpgradeService {
         proposal
     }
 
-    // --------------------------------------------------
     // APPROVE UPGRADE
-    // --------------------------------------------------
+
     pub fn approve_upgrade(
         &self,
         proposal_id: &str,
@@ -98,9 +96,8 @@ impl ProgramUpgradeService {
         Ok(proposal.clone())
     }
 
-    // --------------------------------------------------
     // EXECUTE UPGRADE
-    // --------------------------------------------------
+
     pub fn execute_upgrade(
         &self,
         proposal_id: &str,
@@ -132,9 +129,8 @@ impl ProgramUpgradeService {
         Ok(proposal.clone())
     }
 
-    // --------------------------------------------------
     // CANCEL UPGRADE
-    // --------------------------------------------------
+
     pub fn cancel_upgrade(
         &self,
         proposal_id: &str,
@@ -153,9 +149,8 @@ impl ProgramUpgradeService {
         Ok(proposal.clone())
     }
 
-    // --------------------------------------------------
     // START MIGRATION
-    // --------------------------------------------------
+
     pub fn start_migration(
         &self,
         proposal_id: &str,
@@ -187,9 +182,8 @@ impl ProgramUpgradeService {
         Ok(migration)
     }
 
-    // --------------------------------------------------
     // UPDATE MIGRATION PROGRESS
-    // --------------------------------------------------
+
     pub fn update_migration_progress(
         &self,
         proposal_id: &str,
@@ -210,9 +204,8 @@ impl ProgramUpgradeService {
         Ok(migration.clone())
     }
 
-    // --------------------------------------------------
     // QUERY HELPERS
-    // --------------------------------------------------
+
     pub fn list_proposals(&self) -> Vec<UpgradeProposal> {
         let store = self.inner.lock().unwrap();
         store.proposals.values().cloned().collect()
